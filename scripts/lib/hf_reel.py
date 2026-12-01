@@ -187,7 +187,7 @@ def ov_pill(cx: Ctx, cid: str, dur: float, p: dict) -> str:
 _ICON = {
     "warn": '<svg viewBox="0 0 24 24" width="38" height="38"><path d="M12 2 L23 21 H1 Z" fill="#FF3B3B"/><rect x="11" y="8" width="2.2" height="7" fill="#fff"/><rect x="11" y="16.6" width="2.2" height="2.2" fill="#fff"/></svg>',
     "x": '<svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 4 L20 20 M20 4 L4 20" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>',
-    "ok": '<svg viewBox="0 0 24 24" width="34" height="34"><path d="M3 13 L9 19 L21 5" stroke="#CFF53E" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
+    "ok": '<svg viewBox="0 0 24 24" width="34" height="34"><path d="M3 13 L9 19 L21 5" stroke="#6EE7A8" stroke-width="4" fill="none" stroke-linecap="round"/></svg>',
 }
 
 

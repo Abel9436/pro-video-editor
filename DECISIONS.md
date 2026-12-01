@@ -371,3 +371,11 @@ The owner rejected the v3.1 filmic grade (darkened ceiling, warm skin) and showe
 
 ## 2026-11-28: overlays pinned to the footage ride the camera (`cam: true`); orbit, hand marks and ceiling text (sldd edit)
 The owner asked for a half-him, half-3D edit with an orbit effect, flash transitions, text on the walls, each program's 3D mark tracked on his hands, and real zooms on him. The tracked layers (hand marks from MediaPipe hand landmarks, an orbit of five 3D marks round his head with its back half behind the matte, words tracked onto the ceiling by wall_text.py) are full-frame alpha webms in `Plate` overlays, and overlays sat outside `#cam`, so every punch-in slid them off what they were pinned to. Decision: an overlay with `cam: true` gets the same camera tweens as `#cam` / `#camfg` (same full-frame host, same transform origin), so punch-ins, pushes and layout zooms move the marks with the picture; captions and Film shots stay put. The alternative was no zooms over tracked layers, which the brief ruled out. wall_text.py --help crashed on a cp1252 console (Ethiopic in its help); stdout and stderr are now UTF-8. Project scripts: work/sldd/blender/sldd3d.py (multi-colour SVG marks: each path imported and converted to a mesh on its own, since joining curves keeps one material), objects.py, make_sldd.py.
+
+## 2026-12-01 - Thriller grammar (GlitchCap, Tint) for the fuoq edit
+- Owner rejected cfjn as "silly / AI-looking" and asked for a new style each video. Added scripts/lib/hf_thriller.py:
+  GlitchCap (RGB-split landing, slice exit, danger red / safe green) and Tint (multiply wash, scanlines, pulsing vignette).
+  Timings are STARTING DEFAULTS chosen on stills.
+- Bug found in the first render: all hero spans absolutely positioned gave the box zero height, so clip-path hid the word;
+  the main span now stays in flow.
+- hf_reel "ok" icon moved from lime #CFF53E to mint #6EE7A8 (owner: never lime).

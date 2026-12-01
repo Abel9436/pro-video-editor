@@ -1314,3 +1314,9 @@ from . import hf_reel as _rl  # noqa: E402
 
 OVERLAY_FN.update(_rl.OVERLAYS)
 OVERLAYS |= set(_rl.OVERLAYS)
+
+# ---- thriller grammar: glitch captions, threat tint (lib/hf_thriller.py, 2026-12-01)
+from . import hf_thriller as _th  # noqa: E402
+
+OVERLAY_FN.update(_th.OVERLAYS)
+OVERLAYS |= set(_th.OVERLAYS)
