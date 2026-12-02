@@ -1320,3 +1320,7 @@ from . import hf_thriller as _th  # noqa: E402
 
 OVERLAY_FN.update(_th.OVERLAYS)
 OVERLAYS |= set(_th.OVERLAYS)
+
+from . import hf_vend as _vd  # noqa: E402
+OVERLAY_FN.update(_vd.OVERLAYS)
+OVERLAYS |= set(_vd.OVERLAYS)

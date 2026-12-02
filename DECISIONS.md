@@ -379,3 +379,11 @@ The owner asked for a half-him, half-3D edit with an orbit effect, flash transit
 - Bug found in the first render: all hero spans absolutely positioned gave the box zero height, so clip-path hid the word;
   the main span now stays in flow.
 - hf_reel "ok" icon moved from lime #CFF53E to mint #6EE7A8 (owner: never lime).
+
+## 2026-12-02 - Product-label captions (TagCap) for the haku edit
+- Added scripts/lib/hf_vend.py: the key word on a sticker that drops in, with a small lead and tail line. Sizes and timings
+  are STARTING DEFAULTS chosen on stills.
+- Bug in the first render: the label's opacity was only in the `from` half of a GSAP fromTo, so seeked frames showed nothing.
+  QC passed anyway (it cannot see missing graphics); look at frames.
+- Decorative Ethiopic display fonts (Mulat Addis) were unreadable in captions; Noto Sans Ethiopic Black is used instead.
+- `wash` takes the accent colour by default; pass color "#013220" for a dark green brand.
