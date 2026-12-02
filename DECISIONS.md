@@ -387,3 +387,8 @@ The owner asked for a half-him, half-3D edit with an orbit effect, flash transit
   QC passed anyway (it cannot see missing graphics); look at frames.
 - Decorative Ethiopic display fonts (Mulat Addis) were unreadable in captions; Noto Sans Ethiopic Black is used instead.
 - `wash` takes the accent colour by default; pass color "#013220" for a dark green brand.
+
+## 2026-12-02 - Word-timed 3D captions (KineticCap) for haku v3
+- Owner rejected v2: no real components, boring captions. v3 uses the tools' real logos extruded from their SVGs and real
+  product screens. Added scripts/lib/hf_wordpunch.py: KineticCap (small words swing in, key word lands large and extruded).
+  Sizes and timings are STARTING DEFAULTS chosen on stills. Logos and screens are logged as trademarks, not licences.
