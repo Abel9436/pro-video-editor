@@ -1328,3 +1328,7 @@ OVERLAYS |= set(_vd.OVERLAYS)
 from . import hf_wordpunch as _wp  # noqa: E402
 OVERLAY_FN.update(_wp.OVERLAYS)
 OVERLAYS |= set(_wp.OVERLAYS)
+
+from . import hf_tier as _ti  # noqa: E402
+OVERLAY_FN.update(_ti.OVERLAYS)
+OVERLAYS |= set(_ti.OVERLAYS)

@@ -392,3 +392,10 @@ The owner asked for a half-him, half-3D edit with an orbit effect, flash transit
 - Owner rejected v2: no real components, boring captions. v3 uses the tools' real logos extruded from their SVGs and real
   product screens. Added scripts/lib/hf_wordpunch.py: KineticCap (small words swing in, key word lands large and extruded).
   Sizes and timings are STARTING DEFAULTS chosen on stills. Logos and screens are logged as trademarks, not licences.
+
+## 2026-12-03 - Tier-list layers (TierFilm, TierName, TierCap, Pop3D) for fvei
+- Owner sent two tier-list Reels as references. scripts/lib/hf_tier.py: one full-length 3D board film that fills the frame while
+  a logo lands and otherwise rests in the lower part with the speaker above; name card, phrase captions, 3D icon pops.
+  Positions, sizes and timings are STARTING DEFAULTS chosen on stills. Logos are logged as trademarks, not licences.
+- v1 shipped with the voice cut at 57.7 s by a bad mux. Loudness and qc.py did not catch it; check the voice against the final
+  file second by second before delivery.
