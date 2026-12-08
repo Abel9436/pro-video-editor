@@ -406,3 +406,8 @@ The owner asked for a half-him, half-3D edit with an orbit effect, flash transit
   because his face centre measured 0.484 of the frame height. Zoom alone would have needed about 1.5x on 1080p footage, so the
   footage is shifted by -0.244 with the zoom origin on his face. The gap that opens at the bottom stays under the film. Measure the
   face height (Haar median) before placing a lower-half film; don't reuse the last video's face_y.
+- The first rtgh delivery shook: one frame in three sat 30-35 px off between 5.7 and 14 s. HyperFrames renders frames out of order
+  in parallel workers, and a tweened transformOrigin (20% in the hook, 48% after it) came out stale in one worker. smoothOrigin:
+  false did not fix it. Now the camera origin never changes: each move's origin becomes an exact x/y offset, (o - o0)(1 - z),
+  tweened with the same ease. Stills can't show jitter: scan the final file frame to frame (phase correlation, back-and-forth
+  jumps over 3 px) before delivery.

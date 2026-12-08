@@ -1020,11 +1020,16 @@ def root_file(cx: Ctx, T: float, layout: list[dict], scenes: list[dict], overlay
             from .hf_explainer import card_js
             js.extend(card_js(cams, s0, s1, m["card"], W, H))
             continue
-        org = f'{m.get("x", 0.5) * 100:.0f}% {m.get("y", face_y) * 100:.0f}%'
+        # The origin never changes (it stays the CSS one, 50% face_y): frames render out of order in parallel workers, and a
+        # tweened transformOrigin came out stale on every third frame (rtgh jitter). A move's own origin (x, y) becomes an exact
+        # offset instead: scaling by z about o equals scaling about o0 plus (o - o0)(1 - z), tweened with the same ease.
+        # shortcut: rotation still turns about the fixed origin; fine for the small tilts used so far, exact maths if a big spin is needed.
+        z0, z1 = float(m.get("z0", 1)), float(m.get("z1", m.get("z0", 1)))
+        ox, oy = (float(m.get("x", 0.5)) - 0.5) * W, (float(m.get("y", face_y)) - face_y) * H
         ty = float(m.get("ty", 0)) * H     # held vertical shift: lifts the speaker above a lower-half film
-        js.append(f'tl.fromTo("{cams}", {{ scale: {m.get("z0", 1)}, rotation: {m.get("rot0", 0)}, y: {ty:.1f}, transformOrigin: "{org}" }}, '
-                  f'{{ scale: {m.get("z1", m.get("z0", 1))}, rotation: {m.get("rot1", m.get("rot0", 0))}, y: {ty:.1f}, duration: {max(0.05, s1 - s0):.3f}, ease: "{m.get("ease", "sine.inOut")}", immediateRender: false }}, {s0});')
-        js.append(f'tl.set("{cams}", {{ scale: 1, rotation: 0, y: 0 }}, {s1});')
+        js.append(f'tl.fromTo("{cams}", {{ scale: {z0}, rotation: {m.get("rot0", 0)}, x: {ox * (1 - z0):.2f}, y: {ty + oy * (1 - z0):.2f} }}, '
+                  f'{{ scale: {z1}, rotation: {m.get("rot1", m.get("rot0", 0))}, x: {ox * (1 - z1):.2f}, y: {ty + oy * (1 - z1):.2f}, duration: {max(0.05, s1 - s0):.3f}, ease: "{m.get("ease", "sine.inOut")}", immediateRender: false }}, {s0});')
+        js.append(f'tl.set("{cams}", {{ scale: 1, rotation: 0, x: 0, y: 0 }}, {s1});')
         if m.get("shake"):
             from .hf_ae import shake_js
             js.extend(shake_js("#frame", s0, min(s1, s0 + float(m.get("shake_s", 0.35))), cx.fps, float(m["shake"]), seed=int(s0 * 1000) % 997))
