@@ -1012,7 +1012,7 @@ def root_file(cx: Ctx, T: float, layout: list[dict], scenes: list[dict], overlay
         else:
             js.append(f'tl.set("{cams}", {{ scale: 1 }}, {s});')
 
-    # ---- camera moves: {s, e, z0, z1, rot0, rot1, x, y (origin 0-1), ease}. z0 != 1 at s is a snap punch-in;
+    # ---- camera moves: {s, e, z0, z1, rot0, rot1, x, y (origin 0-1), ty (held shift, fraction of H), ease}. z0 != 1 at s is a snap punch-in;
     # z0 -> z1 is the push across the span. The move ends with a hard reset (the next cut hides it).
     for m in camera or []:
         s0, s1 = cx.s(m["s"]), cx.s(m["e"])
@@ -1021,9 +1021,10 @@ def root_file(cx: Ctx, T: float, layout: list[dict], scenes: list[dict], overlay
             js.extend(card_js(cams, s0, s1, m["card"], W, H))
             continue
         org = f'{m.get("x", 0.5) * 100:.0f}% {m.get("y", face_y) * 100:.0f}%'
-        js.append(f'tl.fromTo("{cams}", {{ scale: {m.get("z0", 1)}, rotation: {m.get("rot0", 0)}, transformOrigin: "{org}" }}, '
-                  f'{{ scale: {m.get("z1", m.get("z0", 1))}, rotation: {m.get("rot1", m.get("rot0", 0))}, duration: {max(0.05, s1 - s0):.3f}, ease: "{m.get("ease", "sine.inOut")}", immediateRender: false }}, {s0});')
-        js.append(f'tl.set("{cams}", {{ scale: 1, rotation: 0 }}, {s1});')
+        ty = float(m.get("ty", 0)) * H     # held vertical shift: lifts the speaker above a lower-half film
+        js.append(f'tl.fromTo("{cams}", {{ scale: {m.get("z0", 1)}, rotation: {m.get("rot0", 0)}, y: {ty:.1f}, transformOrigin: "{org}" }}, '
+                  f'{{ scale: {m.get("z1", m.get("z0", 1))}, rotation: {m.get("rot1", m.get("rot0", 0))}, y: {ty:.1f}, duration: {max(0.05, s1 - s0):.3f}, ease: "{m.get("ease", "sine.inOut")}", immediateRender: false }}, {s0});')
+        js.append(f'tl.set("{cams}", {{ scale: 1, rotation: 0, y: 0 }}, {s1});')
         if m.get("shake"):
             from .hf_ae import shake_js
             js.extend(shake_js("#frame", s0, min(s1, s0 + float(m.get("shake_s", 0.35))), cx.fps, float(m["shake"]), seed=int(s0 * 1000) % 997))

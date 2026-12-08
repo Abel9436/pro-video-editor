@@ -399,3 +399,10 @@ The owner asked for a half-him, half-3D edit with an orbit effect, flash transit
   Positions, sizes and timings are STARTING DEFAULTS chosen on stills. Logos are logged as trademarks, not licences.
 - v1 shipped with the voice cut at 57.7 s by a bad mux. Loudness and qc.py did not catch it; check the voice against the final
   file second by second before delivery.
+
+## 2026-12-08 rtgh tier list (second tier-list edit)
+- TierName `letters`: the name flips in letter by letter and the rank stamps in at an angle, for the "nicer animation" ask.
+- Camera moves take `ty`, a vertical shift (a fraction of H) held for the whole move. A lower-half film covered the speaker's face,
+  because his face centre measured 0.484 of the frame height. Zoom alone would have needed about 1.5x on 1080p footage, so the
+  footage is shifted by -0.244 with the zoom origin on his face. The gap that opens at the bottom stays under the film. Measure the
+  face height (Haar median) before placing a lower-half film; don't reuse the last video's face_y.
